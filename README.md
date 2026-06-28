@@ -21,5 +21,5 @@
 
 ## AI Usage
 
-AI was used only to look up documentation for this project.
+AI was used only to look up library documentation.
 
