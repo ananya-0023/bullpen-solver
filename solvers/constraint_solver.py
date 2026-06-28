@@ -1,6 +1,7 @@
 
 
 import z3
+from collections import defaultdict
 from game import BullpenGame, BullpenGameDifficulty, BullpenTileCover, BullpenSolutionType, NoSolutionType
 
 class BullpenConstraintSolver():
@@ -14,7 +15,6 @@ class BullpenConstraintSolver():
             # rock constraint
             for a1, b1 in zip(g.map, self.symbol_map):
                 for a2, b2 in zip(a1, b1):
-                    print(a2)
                     if a2.tile_cover == BullpenTileCover.ROCK:
                         self._solver.add(b2 == 0)
                         
@@ -52,7 +52,13 @@ class BullpenConstraintSolver():
                 sm = z3.Sum(targets)
                 self._solver.add(sm == bulls_per_region)
                 
-            # TODO: tile constraint
+            # tile constraint
+            colors_dict = defaultdict(list)
+            for a1, b1 in zip(g.map, self.symbol_map):
+                for a2, b2 in zip(a1, b1):
+                    colors_dict[a2.tile_color].append(b2)
+            for _, vl in colors_dict.items():
+                self._solver.add(z3.Sum(vl) == bulls_per_region)
                 
         def solve(self) -> BullpenSolutionType | None:
             if self._solver.check() != z3.sat:
