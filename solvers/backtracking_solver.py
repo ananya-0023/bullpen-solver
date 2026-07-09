@@ -10,7 +10,7 @@ from game import (
 
 
 class BullpenPolicySolver:
-    """Policy-based bullpen solver using recursive backtracking.
+    """A bullpen solver using recursive backtracking.
 
     Solves the Bullpen puzzle without any external constraint solver
     dependencies. The algorithm iterates over regions in sorted order
